@@ -26,6 +26,11 @@ on:
         description: "what to build, also the BUILD_REUSABLE value"
         required: true
         type: string
+      use_reusable:
+        description: "USE_REUSABLE value, yes to build with the published archives"
+        default: "no"
+        required: false
+        type: string
       tag:
         description: "release tag, taken from the archive URL"
         required: true
@@ -81,7 +86,7 @@ jobs:
           cd LibreELEC.tv
           sed -i -e "s/RUN useradd docker/RUN useradd docker -o -u $(id -u)/" tools/docker/${{ inputs.buildos }}/Dockerfile
           sed -i -e 's/BUILD_REUSABLE="[^"]*"/BUILD_REUSABLE="${{ inputs.build }}"/' \
-                 -e 's/USE_REUSABLE="[a-z]*"/USE_REUSABLE="no"/' \
+                 -e 's/USE_REUSABLE="[^"]*"/USE_REUSABLE="${{ inputs.use_reusable }}"/' \
                  -e 's|REUSABLE_URL="[^"]*"|REUSABLE_URL="https://github.com/${{ github.repository }}/releases/download"|' \
                  distributions/LibreELEC/options
           grep -E '^\s*(BUILD_|USE_)?REUSABLE(_URL)?=' distributions/LibreELEC/options

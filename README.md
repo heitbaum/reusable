@@ -38,7 +38,9 @@ every archive unpacks into any toolchain.
 LibreELEC.tv owns the naming: the workflow asks the tree for each archive's URL
 and name, takes the release tag from the URL and skips archives that are
 already published. `tools.json` lists the tools and the hosts and targets each
-is built for.
+is built for. A tool with `"use_reusable": "yes"` is built with the published
+archives: mold takes its rust from cargo-reusable, so cargo has to be published
+before it.
 
 LibreELEC.tv fetches from `REUSABLE_URL` (`distributions/LibreELEC/options`)
 with `USE_REUSABLE="preferred"` (or `"yes"`).

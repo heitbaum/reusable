@@ -72,7 +72,8 @@ def main():
                             "--notes-file", args.notes, log], check=True, stdout=sys.stderr)
 
         for b in builds:
-            matrix.append(dict(b, tool=name, package=tool["package"], build=tool["build"], tag=tag))
+            matrix.append(dict(b, tool=name, package=tool["package"], build=tool["build"], tag=tag,
+                               use_reusable=tool.get("use_reusable", "no")))
 
     # stdout is the GITHUB_OUTPUT file, so only the matrix goes there
     print("matrix=" + json.dumps({"include": matrix}))

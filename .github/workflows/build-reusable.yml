@@ -108,6 +108,7 @@ jobs:
       tool: ${{ matrix.tool }}
       package: ${{ matrix.package }}
       build: ${{ matrix.build }}
+      use_reusable: ${{ matrix.use_reusable }}
       tag: ${{ matrix.tag }}
       project: ${{ matrix.project }}
       arch: ${{ matrix.arch }}
