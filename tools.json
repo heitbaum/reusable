@@ -124,6 +124,15 @@
       { "host": "aarch64", "runner": "ubuntu-24.04-arm", "target": "any", "project": "Generic", "arch": "x86_64", "device": "" }
     ]
   },
+  "mold": {
+    "package": "mold",
+    "build": "mold:host",
+    "description": "mold:host",
+    "builds": [
+      { "host": "x86_64", "runner": "ubuntu-latest", "target": "any", "project": "Generic", "arch": "x86_64", "device": "" },
+      { "host": "aarch64", "runner": "ubuntu-24.04-arm", "target": "any", "project": "Generic", "arch": "x86_64", "device": "" }
+    ]
+  },
   "binutils": {
     "package": "binutils",
     "build": "binutils:host",

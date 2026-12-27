@@ -22,6 +22,7 @@ Every archive is named in the same way, by `reusable_names` in LibreELEC.tv:
 | llvm          | `llvm:host`                                | `<TARGET_ARCH>` |
 | m4            | `m4:host`                                  |                 |
 | mesa          | `mesa:host`                                |                 |
+| mold          | `mold:host` (with mimalloc:host)           |                 |
 | or1k          | `gcc-or1k:host` (with binutils-or1k:host)  |                 |
 | pcre2         | `pcre2:host`                               |                 |
 

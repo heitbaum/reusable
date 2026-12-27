@@ -34,6 +34,7 @@ on:
           - llvm
           - m4
           - mesa
+          - mold
           - or1k
           - pcre2
       host:
